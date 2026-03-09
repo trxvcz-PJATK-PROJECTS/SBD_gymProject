@@ -85,12 +85,13 @@ GO
 --jesli ilość jest wieksza lub rowna zwiekszamy premie o podany %
 CREATE PROCEDURE bonus_pensji_ternerow(
     @premia MONEY,
-    @prog_premi INT) AS
+    @prog_premi INT,
+    @miesiac DATE) AS
 BEGIN
 
     -- Poprzedni miesiąc: [od, do)
-    DECLARE @od DATETIME2(0) = DATEADD(MONTH, DATEDIFF(MONTH, 0, GETDATE()) - 1, 0);
-    DECLARE @do DATETIME2(0) = DATEADD(MONTH, DATEDIFF(MONTH, 0, GETDATE()), 0);
+    DECLARE @od DATETIME2(0) = DATEADD(MONTH, DATEDIFF(MONTH, 0, @miesiac), 0);
+    DECLARE @do DATETIME2(0) = DATEADD(MONTH, 1, @od);
 
     DECLARE @trener_id INT;
     DECLARE @ile INT;

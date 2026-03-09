@@ -53,7 +53,7 @@ BEGIN
                          FROM Sprzet s
                          WHERE s.Oddzialy_id = o.id) AS ile_sprzetu
                  FROM Oddzialy o
-                 WHERE o.id = p_oddzial_id
+                 WHERE o.id <> p_oddzial_id
                  ORDER BY ile_sprzetu ASC, o.id ASC
              )
         WHERE ROWNUM = 1;

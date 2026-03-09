@@ -46,4 +46,3 @@ END;
 /
 
 SELECT COUNT(*) FROM Sprzet WHERE Oddzialy_id = 99;
-SELECT * FROM Sprzet WHERE Oddzialy_id = 99 ORDER BY id;
