@@ -13,7 +13,7 @@ DELETE FROM Pracownicy           WHERE 1 = 1;
 
 DELETE FROM Oddzialy             WHERE 1 = 1;
 DELETE FROM Oferta               WHERE 1 = 1;
-DELETE FROM Osoba1               WHERE 1 = 1;
+DELETE FROM Osoba              WHERE 1 = 1;
 
 COMMIT;
 
@@ -21,8 +21,8 @@ BEGIN TRAN;
 
 
 -- Osoba
-SET IDENTITY_INSERT Osoba1 ON;
-INSERT INTO Osoba1 (id, imie, nazwisko, telefon, adress)VALUES
+SET IDENTITY_INSERT Osoba ON;
+INSERT INTO Osoba (id, imie, nazwisko, telefon, adress)VALUES
                                                             (1, N'Piotr', N'Kowalski', '502345678', N'Ul. Kwiatowa 5'),
                                                             (2, N'Anna', N'Nowak', '601234567', N'Ul. Lipowa 12'),
                                                             (3, N'Marek', N'Wójcik', '698765432', N'Ul. Słoneczna 3'),
@@ -75,14 +75,14 @@ INSERT INTO Osoba1 (id, imie, nazwisko, telefon, adress)VALUES
                                                             (50, N'Justyna', N'Zięba', '547890123', N'Ul. Lecznicza 14'),
                                                             (51, N'Paweł', N'Domański', '548901234', N'Ul. Ogrodowa 21'),
                                                             (52, N'Barbara', N'Jaworska', '549012345', N'Ul. Polna 30');
-SET IDENTITY_INSERT Osoba1 OFF;
+SET IDENTITY_INSERT Osoba OFF;
 
 -- Oferta
 SET IDENTITY_INSERT Oferta ON;
-INSERT INTO Oferta (id, typ, cena)VALUES
-                                       (1, N'Miesieczna', 120.00),
-                                       (2, N'Roczna', 1000.00),
-                                       (3, N'Jednorazow', 75.50);
+INSERT INTO Oferta (id, typ, cena,limit)VALUES
+                                      (2, N'gold', 120.00,5),
+                                      (1, N'premium', 200.00,NULL),
+                                      (3, N'normal', 75.50,3);
 SET IDENTITY_INSERT Oferta OFF;
 
 -- Oddzialy

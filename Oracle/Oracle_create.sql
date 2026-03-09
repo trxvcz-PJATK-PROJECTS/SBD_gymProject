@@ -1,5 +1,5 @@
 -- Created by Redgate Data Modeler (https://datamodeler.redgate-platform.com)
--- Last modification date: 2025-12-22 20:05:48.34
+-- Last modification date: 2026-01-15 17:30:17.779
 
 -- tables
 -- Table: Klienci
@@ -21,6 +21,7 @@ CREATE TABLE Oferta (
     id integer  NOT NULL,
     typ varchar2(10)  NOT NULL,
     cena number(6,2)  NOT NULL,
+    limit integer  NULL,
     CONSTRAINT Oferta_pk PRIMARY KEY (id)
 ) ;
 

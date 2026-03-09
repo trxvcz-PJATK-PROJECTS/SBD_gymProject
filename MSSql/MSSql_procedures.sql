@@ -10,6 +10,9 @@ CREATE PROCEDURE zapisz_na_zajecia
 BEGIN
     DECLARE @data_zajec DATETIME2(0);
     BEGIN
+        SET NOCOUNT ON;
+        SET XACT_ABORT ON;
+        BEGIN TRAN;
         SELECT @data_zajec = data_i_godzina from Zajecia where id = @zajecia_id;
 
         --sprawdzanie czy podane zajecia istnieja
@@ -66,11 +69,12 @@ BEGIN
         COMMIT;
     end
 end
+GO
 
 
-CREATE PROCEDURE bonus_pensji_ternerow
+CREATE PROCEDURE bonus_pensji_ternerow(
 @premia MONEY,
-@prog_premi INT AS
+@prog_premi INT) AS
 BEGIN
 
     -- Poprzedni miesiąc: [od, do)
