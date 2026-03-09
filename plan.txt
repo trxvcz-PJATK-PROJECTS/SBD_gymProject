@@ -1,0 +1,12 @@
+Oracle
+1 proc Inwentaryzacja sprzętu w oddziałach wyliczanie ceny
+2 proc Tworzy cykliczne zajęcia
+//1 wyzwalacz Zapranienie we wstawieniu sb jako przełożonego
+//2 wyzwalacz Konfiguracja nowego odziału
+
+Mssql
+//1 proc Zapis klienta na zajęcia
+//2 proc bonus dla trenerów za liczbę zajęć Update pensji
+1 wyzwalacz spójność trenera z oddziałem sali
+(Czy terener jest zatrudniony w oddziale w ktorym znajduje sie sala)
+2 wyzwalacz limity zapisów zależne od oferty
